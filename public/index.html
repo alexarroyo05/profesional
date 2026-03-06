@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Usuario · IT Manager Pro</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f7f4f3; color: #332222; line-height: 1.6; }
+    header { background: #332222; color: white; padding: 2rem; }
+    header h1 { font-size: 1.8rem; font-weight: 800; color: #F54C49; margin-bottom: 0.25rem; }
+    header p { color: #A06065; font-size: 0.9rem; }
+    nav { background: #4B3F3E; padding: 1rem 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    nav a { color: #A06065; text-decoration: none; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    nav a:hover { color: #F54C49; }
+    main { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem 4rem; }
+    section { margin-bottom: 3rem; }
+    h2 { font-size: 1.3rem; font-weight: 800; color: #F54C49; border-bottom: 2px solid #F54C49; padding-bottom: 0.5rem; margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    h3 { font-size: 1rem; font-weight: 700; color: #332222; margin: 1.25rem 0 0.5rem; }
+    p { color: #4B3F3E; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    ul { color: #4B3F3E; padding-left: 1.5rem; margin-bottom: 0.75rem; }
+    li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .card { background: white; border-radius: 10px; border-top: 3px solid #F54C49; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(51,34,34,0.08); }
+    .badge { display: inline-block; background: #F54C49; color: white; padding: 0.15rem 0.6rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; }
+    .badge.closed { background: #e8e0df; color: #4B3F3E; }
+    .step { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+    .step-num { background: #F54C49; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+    code { background: #f0e8e7; color: #A06065; padding: 0.1rem 0.4rem; border-radius: 4px; font-size: 0.85rem; }
+    .highlight { background: #332222; color: #A06065; border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
+    .highlight strong { color: #F54C49; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>IT Manager Pro</h1>
+    <p>Manual de Usuario · v1.0 · Sistema de gestión de incidencias IT</p>
+  </header>
+  <nav>
+    <a href="#descripcion">Descripción</a>
+    <a href="#pantallas">Pantallas</a>
+    <a href="#flujo">Flujo de uso</a>
+    <a href="#android">Android</a>
+    <a href="#configuracion">Configuración</a>
+  </nav>
+  <main>
+
+    <section id="descripcion">
+      <h2>Descripción general</h2>
+      <div class="card">
+        <p><strong>IT Manager Pro</strong> es una aplicación web progresiva (PWA) para la gestión de incidencias del departamento de tecnología. Permite registrar, consultar y analizar incidencias de tipo Hardware, Software, Red y Otros.</p>
+        <p>La aplicación está construida con <strong>Next.js 15</strong>, <strong>React 19</strong>, <strong>shadcn/ui</strong> y distribuida para Android mediante <strong>Capacitor</strong>.</p>
+      </div>
+      <h3>Tecnologías principales</h3>
+      <ul>
+        <li><strong>Next.js 15</strong> — Framework React con renderizado del servidor</li>
+        <li><strong>shadcn/ui</strong> — Sistema de componentes accesibles</li>
+        <li><strong>Recharts</strong> — Visualización de datos</li>
+        <li><strong>Capacitor</strong> — Distribución nativa Android</li>
+        <li><strong>Tipografía:</strong> Geist (primaria) + Noto Sans JP (secundaria)</li>
+      </ul>
+    </section>
+
+    <section id="pantallas">
+      <h2>Descripción de pantallas</h2>
+
+      <h3>🏠 Inicio</h3>
+      <div class="card">
+        <p>Panel de control con resumen de KPIs (total, abiertas, cerradas) y acceso directo a las tres secciones principales. Ideal como punto de entrada para una visión rápida del estado del sistema.</p>
+      </div>
+
+      <h3>📋 Listado de incidencias</h3>
+      <div class="card">
+        <p>Vista de todas las incidencias ordenadas por fecha descendente. Cada tarjeta muestra el ID, título, categoría, responsable, fecha e importe. El borde lateral rojo indica incidencias <span class="badge">Abiertas</span> y el gris <span class="badge closed">Cerradas</span>.</p>
+        <p>Acción principal: botón <strong>Ver</strong> que navega al detalle completo.</p>
+      </div>
+
+      <h3>🔍 Detalle de incidencia</h3>
+      <div class="card">
+        <p>Vista completa de una incidencia individual. Muestra categoría, responsable, fecha, importe y notas en un layout de tarjetas. Incluye botones de acción: <strong>Marcar como cerrada / Reabrir</strong> y <strong>Exportar PDF</strong>.</p>
+      </div>
+
+      <h3>📊 Informes y análisis</h3>
+      <div class="card">
+        <p>Herramienta de análisis con filtros interactivos por Estado, Categoría, Responsable y rango de fechas. Muestra KPIs en tiempo real, gráfico de barras por categoría (con doble eje para cantidad e importe) y tabla de resultados filtrados.</p>
+      </div>
+
+      <h3>❓ Centro de ayuda</h3>
+      <div class="card">
+        <p>Acceso al manual HTML, descripción de la ayuda contextual, instrucciones de instalación Android y flujo de uso recomendado.</p>
+      </div>
+    </section>
+
+    <section id="flujo">
+      <h2>Flujo de uso</h2>
+      <div class="step"><div class="step-num">1</div><div><strong>Inicio</strong> — Accede al panel principal para ver el estado general de las incidencias.</div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>Listado</strong> — Explora todas las incidencias. Usa el borde de color para identificar rápidamente su estado.</div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Detalle</strong> — Haz clic en "Ver" para acceder al detalle completo y ejecutar acciones sobre la incidencia.</div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Informes</strong> — Aplica filtros para segmentar los datos y analiza los KPIs y el gráfico de distribución.</div></div>
+      <div class="step"><div class="step-num">5</div><div><strong>Ayuda</strong> — Consulta este manual o usa el botón "?" en cualquier pantalla para ayuda contextual.</div></div>
+      <div class="highlight">
+        <strong>Consejo:</strong> el botón "?" en la esquina superior derecha de cada pantalla ofrece ayuda específica para esa sección.
+      </div>
+    </section>
+
+    <section id="android">
+      <h2>Instalación en Android</h2>
+      <div class="card">
+        <h3>Requisitos previos</h3>
+        <ul>
+          <li>Dispositivo Android 7.0 (Nougat) o superior</li>
+          <li>Archivo APK firmado: <code>app-release.apk</code></li>
+          <li>Permiso de "Fuentes desconocidas" activado</li>
+        </ul>
+      </div>
+      <h3>Pasos de instalación</h3>
+      <div class="step"><div class="step-num">1</div><div>Ve a <strong>Ajustes → Seguridad → Fuentes desconocidas</strong> y activa la opción (o "Instalar apps desconocidas" en Android 8+).</div></div>
+      <div class="step"><div class="step-num">2</div><div>Transfiere el archivo <code>app-release.apk</code> al dispositivo (por USB, Google Drive, email, etc.).</div></div>
+      <div class="step"><div class="step-num">3</div><div>Abre el gestor de archivos del dispositivo y navega hasta el APK. Toca el archivo para iniciar la instalación.</div></div>
+      <div class="step"><div class="step-num">4</div><div>Acepta los permisos solicitados y espera a que finalice la instalación.</div></div>
+      <div class="step"><div class="step-num">5</div><div>La app aparecerá en el menú de aplicaciones como <strong>IT Manager Pro</strong>.</div></div>
+      <h3>Desinstalación</h3>
+      <p>Ve a <strong>Ajustes → Aplicaciones → IT Manager Pro → Desinstalar</strong> o mantén pulsado el icono en el menú de apps.</p>
+    </section>
+
+    <section id="configuracion">
+      <h2>Configuración básica</h2>
+      <div class="card">
+        <p>La aplicación no requiere configuración adicional. Los datos de incidencias se cargan automáticamente desde la capa de datos interna al iniciar la app.</p>
+        <h3>Estructura de datos</h3>
+        <p>Cada incidencia contiene: <code>id</code>, <code>title</code>, <code>category</code>, <code>owner</code>, <code>status</code>, <code>date</code>, <code>amount</code>, <code>notes</code>.</p>
+        <h3>Categorías disponibles</h3>
+        <ul>
+          <li><strong>Hardware</strong> — Equipos físicos, periféricos</li>
+          <li><strong>Software</strong> — Sistemas operativos, aplicaciones</li>
+          <li><strong>Red</strong> — Infraestructura de red, switches, cableado</li>
+          <li><strong>Otros</strong> — Incidencias no categorizadas</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
